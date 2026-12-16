@@ -114,7 +114,7 @@ git --version
 버전이 안 나오면 아래 명령으로 설치하고 PowerShell을 껐다 다시 여세요.
 
 ```powershell
-winget install --id Git.Git --exact --accept-package-agreements --accept-source-agreements
+winget install --id Git.Git --exact --source winget --accept-package-agreements --accept-source-agreements
 ```
 
 ### WSL Ubuntu (선택)

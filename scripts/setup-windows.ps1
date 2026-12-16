@@ -5,14 +5,25 @@ if ($env:OS -ne 'Windows_NT') { throw 'Run this script in Windows PowerShell. Fo
 $repoDir = Split-Path -Parent $PSScriptRoot
 
 function Refresh-SetupPath {
-    $parts = @(
+    $rawParts = @(
         (Join-Path $env:USERPROFILE '.zeude\bin'),
         (Join-Path $env:USERPROFILE '.local\bin'),
         [Environment]::GetEnvironmentVariable('Path', 'User'),
         [Environment]::GetEnvironmentVariable('Path', 'Machine'),
         $env:Path
     )
-    $env:Path = $parts -join ';'
+    $seen = New-Object 'System.Collections.Generic.HashSet[string]' ([StringComparer]::OrdinalIgnoreCase)
+    $deduped = New-Object 'System.Collections.Generic.List[string]'
+    foreach ($chunk in $rawParts) {
+        if ([string]::IsNullOrWhiteSpace($chunk)) { continue }
+        foreach ($entry in ($chunk -split ';')) {
+            $trimmed = $entry.Trim()
+            if (-not [string]::IsNullOrWhiteSpace($trimmed) -and $seen.Add($trimmed)) {
+                $deduped.Add($trimmed)
+            }
+        }
+    }
+    $env:Path = $deduped -join ';'
 }
 function Test-SetupTool([string]$Name, [string[]]$VersionArgs = @('--version')) {
     $windowsApps = Join-Path $env:LOCALAPPDATA 'Microsoft\WindowsApps\'
@@ -35,8 +46,32 @@ function Install-SetupPackage([string]$Id) {
         throw 'Install or update App Installer in Microsoft Store, then rerun this script.'
     }
     & winget install --id $Id --exact --source winget --accept-package-agreements --accept-source-agreements
-    if ($LASTEXITCODE -ne 0) { throw "winget failed for $Id (exit $LASTEXITCODE). Reopen PowerShell and retry; ask #ai-native if it persists." }
+    # 0 = installed, -1978335189 (0x8A15002B) = no applicable update / already installed,
+    # -1978335212 (0x8A150014) = package already installed.
+    if ($LASTEXITCODE -ne 0 -and $LASTEXITCODE -ne -1978335189 -and $LASTEXITCODE -ne -1978335212) {
+        throw "winget failed for $Id (exit $LASTEXITCODE). Reopen PowerShell and retry; ask #ai-native if it persists."
+    }
     Refresh-SetupPath
+}
+function Find-GitBash {
+    $candidates = New-Object 'System.Collections.Generic.List[string]'
+    $gitCmd = Get-Command git -CommandType Application -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($gitCmd) {
+        $gitRoot = Split-Path -Parent (Split-Path -Parent $gitCmd.Source)
+        $candidates.Add((Join-Path $gitRoot 'bin\bash.exe'))
+        $candidates.Add((Join-Path $gitRoot 'usr\bin\bash.exe'))
+        $gitGrandParent = Split-Path -Parent $gitRoot
+        if ($gitGrandParent) {
+            $candidates.Add((Join-Path $gitGrandParent 'bin\bash.exe'))
+            $candidates.Add((Join-Path $gitGrandParent 'usr\bin\bash.exe'))
+        }
+    }
+    if ($env:ProgramFiles) { $candidates.Add((Join-Path $env:ProgramFiles 'Git\bin\bash.exe')) }
+    if ($env:LOCALAPPDATA) { $candidates.Add((Join-Path $env:LOCALAPPDATA 'Programs\Git\bin\bash.exe')) }
+    foreach ($path in $candidates) {
+        if ($path -and (Test-Path $path)) { return $path }
+    }
+    return $null
 }
 
 Write-Host 'Driving Teacher - Windows setup (WSL optional)'
@@ -51,10 +86,7 @@ foreach ($package in @(
     if (-not (Test-SetupTool $package.Name)) { throw "$($package.Name) is unavailable. Close and reopen PowerShell, then rerun this script." }
 }
 # Claude Code on Windows uses Git Bash even when launched from PowerShell.
-$gitExe = (Get-Command git -CommandType Application | Select-Object -First 1).Source
-$gitRoot = Split-Path -Parent (Split-Path -Parent $gitExe)
-$gitBash = Join-Path $gitRoot 'bin\bash.exe'
-if (-not (Test-Path $gitBash)) {
+if (-not (Find-GitBash)) {
     throw 'Git Bash was not found. Install Git for Windows with Bash, reopen PowerShell and retry.'
 }
 if (-not (Test-SetupTool 'claude')) {
