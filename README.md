@@ -11,24 +11,25 @@
 ```
 1. 노션 「🤖 AI Native」 페이지         ← 입사 안내에 링크가 있습니다
 2. SETUP.md 를 따라 설치 (첫날 35~65분)
-3. /ai-onboarding                      ← 도구로 일하는 법 (Step 1~13 · 내 속도)
+3. /ai-onboarding                      ← 도구로 일하는 법 (Step 1~11 · 내 속도)
 4. /onboarding                         ← 회사·팀·사람 (Day 1~9 · 하루 30분)
 ```
 
 | 트랙 | 부를 때 | 무엇 |
 |---|---|---|
-| **AI 온보딩** | `/ai-onboarding` | Claude Code로 일하는 법 · `CLAUDE.md` · 내 첫 스킬 · Hermes · 선언 |
+| **AI 온보딩** | `/ai-onboarding` | Claude Code로 일하는 법 · `CLAUDE.md` · 내 첫 스킬 · Zeude 회고 · 선언 |
 | **회사 온보딩** | `/onboarding` | 회사·우리 팀·옆 팀·함께 일하는 사람들·문화·첫 과제 |
 
 두 트랙은 **병행**합니다. `/ai-onboarding` Step 1을 마치면 둘 다 시작할 수 있고, 서로의 진척을 알고 챙깁니다.
 
-- 설치 가이드: **[SETUP.md](SETUP.md)** (Claude Code + 회사 CLIProxy, Windows는 WSL 없이 설치 가능)
+- 설치 가이드: **[SETUP.md](SETUP.md)** (Claude Code + 회사 CLIProxy + Paseo, Windows는 WSL 없이 설치 가능)
 - 설계 근거: [`docs/superpowers/specs/2026-07-28-onboarding-track-split-design.md`](docs/superpowers/specs/2026-07-28-onboarding-track-split-design.md)
+- 운영자 가이드: **[`docs/operator-runbook.md`](docs/operator-runbook.md)** (권한·키 발급, 트러블슈팅, 담당자 인수인계)
 - 막히면 슬랙 `#ai-native`
 
 ## 세션 발표 자료는 어디에
 
-**[`docs/deck/ai-native.md`](docs/deck/ai-native.md)** — 처음부터 끝까지 한 흐름으로 이어지는 덱 하나입니다. 49장. 노션 「🤖 AI Native」 페이지와 같은 뼈대입니다.
+**[`docs/deck/ai-native.md`](docs/deck/ai-native.md)** — 처음부터 끝까지 한 흐름으로 이어지는 덱 하나입니다. 53장. 노션 「🤖 AI Native」 페이지와 같은 뼈대입니다.
 
 ```
 왜 (달라진 것 · 정의 · 가져오는 것) → 도구를 고른다 → 내 손에 붙인다
@@ -59,7 +60,7 @@ python3 scripts/build-deck.py --check  # 최신인지만 확인
 
 ---
 
-> 아래 「커리큘럼」부터는 **2026년 4~5월에 진행한 AI Native Camp 시즌1 기록**입니다. 신규 입사자가 통수강할 필요는 없습니다 — 그 내용은 `/ai-onboarding` Step 1~13으로 재편됐습니다. 캠프를 들었던 분의 복습은 `/camp-review`.
+> 아래 「커리큘럼」부터는 **2026년 4~5월에 진행한 AI Native Camp 시즌1 기록**입니다. 신규 입사자가 통수강할 필요는 없습니다 — 그 내용은 `/ai-onboarding` Step 1~11로 재편됐습니다. 캠프를 들었던 분의 복습은 `/camp-review`.
 >
 > 시즌1·2 덱(`docs/week*-kickoff.html`, `docs/ax-*.html`)은 지우지 않았고, 열면 상단에 아카이브 배너가 뜹니다.
 

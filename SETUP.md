@@ -14,14 +14,14 @@
      │
      ├─→ /onboarding      Day 1~9    회사 · 우리 팀 · 옆 팀 · 사람 · 문화   하루 30분
      │
-     └─→ /ai-onboarding   Step 2~13  CLAUDE.md · 내 첫 스킬 · Hermes · 선언  내 속도
+     └─→ /ai-onboarding   Step 2~11  CLAUDE.md · 내 첫 스킬 · Zeude 회고 · 선언  내 속도
 ```
 
 > 온보딩은 **회사 온보딩**과 **AI 온보딩** 두 갈래입니다. 이 문서(설치)와 `/ai-onboarding` Step 1까지 하면 둘 다 시작할 수 있고, 그다음부터는 병행합니다.
 
 ### 본인 컴퓨터가 아직 없다면
 
-회사에서 허용한 임시 컴퓨터에서도 **Zeude만 건너뛰고 AI 온보딩을 시작**할 수 있습니다. 아래 Step 0~3으로 Git·Claude Code를 설치하세요. Paseo를 쓸 경우 Step 5에서 설치합니다. 임시 컴퓨터에는 Zeude 키를 넣지 않습니다.
+회사에서 허용한 임시 컴퓨터에서도 **Zeude만 건너뛰고 AI 온보딩을 시작**할 수 있습니다. 아래 Step 0~3으로 Git·Claude Code를 설치하세요. Paseo를 쓸 경우 Step 7에서 설치합니다. 임시 컴퓨터에는 Zeude 키를 넣지 않습니다.
 
 이미 회사 CLIProxy가 연결된 컴퓨터라면 그 설정을 그대로 사용합니다. 새로 연결해야 한다면 담당자에게 **비공개 연결 안내**를 받아 현재 세션에만 설정하세요. 공개 문서에 내부 서버 주소나 키를 적지 않습니다.
 
@@ -64,7 +64,7 @@ Windows와 WSL의 프로그램·로그인·스킬·credentials는 별개입니�
 
 ## Step 1: 회사 접속 준비 (CLIProxy + 슬랙)
 
-회사 Tailscale에 연결하고 슬랙 `#ai-native`에 참여하세요. Claude 개인 계정이나 Claude Teams 초대는 필요하지 않습니다.
+슬랙 `#ai-native`에 참여하고 회사 CLIProxy 키를 받으세요. Claude 개인 계정, Claude Teams 초대, 별도 VPN/Tailscale 설치는 필요하지 않습니다.
 
 ### 1-1. 회사 CLIProxy 키
 
@@ -78,15 +78,14 @@ Windows와 WSL의 프로그램·로그인·스킬·credentials는 별개입니�
 
 ### 1-3. 여기서 미리 요청해둘 것
 
-Step 6 이후에 필요한데 사람이 발급해주는 것들입니다. **지금 슬랙에 한 번에 요청해두면** 기다리지 않습니다.
+사람이 발급해주는 것들입니다. **지금 슬랙에 먼저 요청해두면** 기다리지 않습니다. (**Zeude 초대 링크**는 1시간 만료라 Step 6 직전에 받아도 됩니다.)
 
 ```
 #ai-native 에 이렇게 남기면 됩니다:
 
-  오늘 입사한 {이름}입니다! 셋업 시작하는데 세 개 요청드려요.
+  오늘 입사한 {이름}입니다! 셋업 시작하는데 두 개 먼저 요청드려요 🙌
   1) 회사 CLIProxy 키 (개인 DM으로 전달 부탁드립니다)
-  2) Zeude 초대 링크
-  3) GitHub 초대 — 제 아이디는 {github-username} 입니다
+  2) GitHub 초대 — 제 아이디는 {github-username} 입니다
 ```
 
 > 초대 메일이 안 왔거나 채널을 못 찾으면 입사 담당자에게 알려주세요.
@@ -115,7 +114,7 @@ git --version
 버전이 안 나오면 아래 명령으로 설치하고 PowerShell을 껐다 다시 여세요.
 
 ```powershell
-winget install --id Git.Git --exact --accept-package-agreements --accept-source-agreements
+winget install --id Git.Git --exact --source winget --accept-package-agreements --accept-source-agreements
 ```
 
 ### WSL Ubuntu (선택)
@@ -184,6 +183,8 @@ mkdir -p ~/dev && cd ~/dev      # macOS / WSL 예시
 | **gh** (GitHub CLI) | 비공개 회사 KB 받기 — 나중에 `/company-setup` 이 이걸 씁니다 |
 
 > 이미 설치되어 있으면 자동으로 건너뜁니다. 여러 번 돌려도 안전합니다.
+>
+> **Mac 참고**: 실행 중 `⚠️ Homebrew가 없어서 gh를 못 깔았습니다` 같은 노란 경고가 떠도 **정상입니다** — 그냥 다음 단계로 넘어가세요.
 
 ---
 
@@ -193,7 +194,7 @@ Claude Code는 먼저 설치만 합니다. **개인 Claude 계정 로그인은 �
 
 ### 연결 확인
 
-터미널·PowerShell을 완전히 닫고 새로 여세요. Paseo를 쓰면 Paseo도 완전히 종료한 뒤 다시 엽니다. Tailscale 연결을 확인하고, 아래처럼 Claude Code를 실행해 짧은 질문에 **실제 답변이 오는지** 확인하세요. 버전 출력만으로는 프록시 연결을 확인할 수 없습니다.
+터미널·PowerShell을 완전히 닫고 새로 여세요. Paseo를 쓰면 Paseo도 완전히 종료한 뒤 다시 엽니다. 별도 VPN이나 Tailscale 연결은 필요하지 않습니다. 아래처럼 Claude Code를 실행해 짧은 질문에 **실제 답변이 오는지** 확인하세요. 버전 출력만으로는 프록시 연결을 확인할 수 없습니다.
 
 CLIProxy 환경변수를 설정한 후, Step 3 마지막에 표시된 경로로 들어가 Claude Code를 실행합니다.
 
@@ -219,7 +220,7 @@ claude
 
 앞으로도 **회사 일을 할 때는 이 폴더에서** `claude` 를 켜세요.
 
-개인 계정 로그인 화면이 나오거나 응답이 실패하면 Step 6으로 넘어가지 말고 CLIProxy 키·환경변수·Tailscale 연결을 확인하세요. WSL을 선택했다면 WSL 안에서 Linux용 셸 설정을 따로 해야 합니다.
+개인 계정 로그인 화면이 나오거나 응답이 실패하면 Step 6으로 넘어가지 말고 CLIProxy 키와 환경변수를 확인하세요. WSL을 선택했다면 WSL 안에서 Linux용 셸 설정을 따로 해야 합니다.
 
 ---
 
@@ -235,13 +236,7 @@ python3 --version   # macOS / WSL
 
 > Step 4에서 `claude` 로 들어가 있으면 이 명령들이 안 먹습니다. **`/exit` 를 쳐서 Claude Code를 나온 다음** 위 4개를 확인하세요. 확인이 끝나면 Step 4의 두 줄(`cd` → `claude`)로 다시 들어갑니다.
 
-4개 다 버전이 나오면 설치 완료. 여기까지가 터미널 작업이고, 남은 Step 6~7은 **Claude Code 안에서** 합니다. **두 줄이면 끝납니다.**
-
-### Paseo 설치 (Mac·Windows)
-
-Paseo에서 Claude Code를 사용할 분은 [Paseo 공식 다운로드](https://paseo.sh/download)에서 운영체제에 맞는 **데스크톱 앱**을 설치하세요. Paseo 앱에는 자체 실행 서비스가 포함되어 있어 별도의 Paseo CLI 설치는 필요하지 않습니다. Claude Code와 회사 CLIProxy 연결은 위 단계에서 먼저 끝내야 합니다.
-
-Paseo가 이미 열려 있다면 완전히 종료하세요. 아래 Step 6에서 Zeude를 설치한 **뒤에 Paseo를 다시 열어야** 새 환경변수와 Zeude 실행 경로가 적용됩니다.
+4개 다 버전이 나오면 설치 완료. 여기까지가 터미널 작업이고, 이제 **Claude Code 안에서 `/zeude-setup`**만 끝내면 바로 Paseo로 넘어갑니다.
 
 ---
 
@@ -259,7 +254,7 @@ Step 6부터는 `/zeude-setup` 처럼 **슬래시(`/`)로 시작하는 것**을 
 
 ## Step 6: Zeude 가입 (모니터링 + 회사 스킬 자동 받기)
 
-슬랙 #ai-native에서 받은 **Zeude 초대 링크**로 가입하고 설치 안내를 확인합니다. 기존 credentials가 있으면 재사용하며, 없을 때만 발급받은 agent key를 설치기에 입력합니다. 키는 슬랙이나 커밋에 올리지 마세요.
+슬랙 `#ai-native`에 **"Zeude 초대 링크 부탁드립니다!"**라고 남겨 링크를 받습니다. (링크는 **1시간 유효**합니다.) 기존 credentials가 있으면 재사용하며, 없을 때만 발급받은 agent key를 설치기에 입력합니다. 키는 슬랙이나 커밋에 올리지 마세요.
 
 링크가 안 왔거나 잃어버렸으면 슬랙에 요청.
 
@@ -280,17 +275,22 @@ Claude Code에서:
 - 회사 표준 스킬 자동 동기화 (`ai-onboarding`, `onboarding`, `kb`, `tips` 등 10개+)
 - 대시보드 자동 로그인 (`/zeude`로 언제든 재접속)
 
-Paseo를 설치했다면 이제 앱을 다시 열고 Claude 세션에서 짧은 질문을 보내세요. Windows에서는 새 PowerShell의 `Get-Command claude -All` 첫 결과가 `.zeude\bin\claude.exe`인지 확인합니다. Paseo가 `claude`를 실행 파일의 절대경로로 직접 호출하면 Zeude를 거치지 않을 수 있습니다. 대시보드에 **본인 기록이 실제로 들어오는지** 확인하세요. Windows의 Paseo→Zeude 기록 수집은 아직 실기기 검증 전입니다.
-
 > ⚠️ **이걸 먼저 해야 다음 Step의 `/ai-onboarding`이 생깁니다.** 회사 스킬은 전부 여기서 받아옵니다. 가입은 1번만.
 
 > 💡 **회사에 새 스킬을 풀고 싶을 때**: `Zeude 대시보드 > Skills 탭 > 스킬등록`. 모든 멤버 admin이라 셀프 서비스 — 등록하면 팀 전원의 다음 sync에 자동 반영됩니다. (자세한 분류는 [README의 "스킬 살림터"](./README.md#스킬-살림터--어디에-뭘-두나) 참고)
 
 ---
 
-## Step 7: 시작 🎉
+## Step 7: Paseo 설치 & `/ai-onboarding` 시작 🎉
 
-여기까지 왔으면 설치 끝. 이제 한 줄만 치면 됩니다.
+터미널 셋업은 여기서 끝입니다! 우리 팀은 Claude Code를 편하게 쓰기 위해 **Paseo 데스크톱 앱**을 함께 씁니다.
+
+1. [Paseo 공식 다운로드](https://paseo.sh/download)에서 운영체제에 맞는 **데스크톱 앱**을 설치하고 실행하세요.
+   - 자체 실행 서비스가 포함되어 있어 별도의 Paseo CLI 설치는 필요하지 않습니다.
+   - Step 6(`/zeude-setup`)이 이미 끝났기 때문에 **처음 열 때부터 CLIProxy와 Zeude가 자동 적용**됩니다. *(이미 열려 있던 경우에만 완전 종료 후 다시 열어주세요.)*
+2. Paseo에서 Claude 세션을 열고 짧은 질문을 보내 `/zeude` 대시보드에 **본인 기록이 실제로 들어오는지** 확인하세요.
+   - Windows에서는 새 PowerShell에서 `Get-Command claude -All`의 첫 결과가 `.zeude\bin\claude.exe`인지 확인하세요. Paseo가 `claude`를 실행 파일의 절대경로로 직접 호출하면 Zeude를 거치지 않을 수 있습니다. (Windows의 Paseo→Zeude 기록 수집은 환경에 따라 실기기 확인이 필요합니다.)
+3. 이제 아래 한 줄을 치면 온보딩이 시작됩니다! (Paseo에서 바로 치셔도 되고, 터미널 `claude`에서 치셔도 됩니다.)
 
 ```
 /ai-onboarding
@@ -307,14 +307,14 @@ Paseo를 설치했다면 이제 앱을 다시 열고 Claude 세션에서 짧은 
 | | 무엇 | 리듬 |
 |---|---|---|
 | **회사 온보딩** `/onboarding` | 회사·우리 팀·옆 팀·함께 일하는 사람들·문화·첫 과제 | Day 1~9 · 하루 30분 |
-| **AI 온보딩** `/ai-onboarding` | Claude Code로 일하는 법 · 내 첫 스킬 · Hermes · 선언 | Step 1~13 · 내 속도 |
+| **AI 온보딩** `/ai-onboarding` | Claude Code로 일하는 법 · 내 첫 스킬 · Zeude 회고 · 선언 | Step 1~11 · 내 속도 |
 
 **`/ai-onboarding` Step 1을 마치면 두 트랙을 병행합니다.** 어느 쪽을 먼저 부르든 서로의 진척을 알고 이어줍니다.
 
 ```
 설치 (여기까지)
    ↓
-/ai-onboarding  Step 1 ─┬─→ Step 2 → ... → 13    내 속도
+/ai-onboarding  Step 1 ─┬─→ Step 2 → ... → 11    내 속도
                         │
 /onboarding             └─→ Day 1 → ... → Day 9   하루 30분
 ```
@@ -368,17 +368,16 @@ AI Native Camp 4주 세션을 들었던 분이 부분 복습을 원하면:
 
 ```
 Step 0: Mac은 터미널 / Windows는 PowerShell (기존 WSL도 선택 가능)
-Step 1: Tailscale 연결 + CLIProxy 키·Zeude 초대 요청
+Step 1: 슬랙 #ai-native 참여 + CLIProxy 키·GitHub 초대 요청
 Step 2: git 설치 (Mac: Xcode / Windows: winget / WSL: apt)
 Step 3: Mac: bash scripts/setup-mac.sh
         Windows: .\scripts\setup-windows.ps1
         WSL 선택 시: bash scripts/setup-wsl.sh
 Step 4: CLIProxy 환경변수 설정 + 실제 Claude 응답 확인
 Step 5: 버전 확인 4개
-        Paseo를 쓴다면 공식 데스크톱 앱 설치 (Zeude 설치 뒤 재시작)
         ┈┈ 여기까지 터미널. 아래는 Claude Code 안에서 ┈┈
-Step 6: /zeude-setup           ← 회사 스킬 동기화 + 모니터링 (먼저 해야 나머지가 생김)
-Step 7: /ai-onboarding         ← ★ 종착지. 남은 준비는 이 스킬이 안내합니다
+Step 6: /zeude-setup           ← Zeude 초대 링크(1시간 유효) 받아 실행 (회사 스킬 동기화)
+Step 7: Paseo 데스크톱 앱 설치 (https://paseo.sh/download) → /ai-onboarding 시작 ★
 
 그다음: /onboarding            ← 회사 온보딩 (Day 1~9 · 하루 30분)
 ```
@@ -396,7 +395,7 @@ Step 7: /ai-onboarding         ← ★ 종착지. 남은 준비는 이 스킬이
 | `git clone`이 안 됨 | git 미설치. Step 2부터 다시 |
 | `claude`를 못 찾음 | 터미널 **껐다 다시 열기**. WSL은 `source ~/.bashrc` |
 | `node`를 못 찾음 | 터미널 **껐다 다시 열기**. macOS는 `source ~/.zshrc`, WSL은 `source ~/.bashrc` |
-| Claude가 답변하지 않음 | Tailscale 연결, CLIProxy 키와 Step 4 환경변수 확인. 새 터미널에서 다시 실행 |
+| Claude가 답변하지 않음 | CLIProxy 키(`sk-...`)와 Step 4 환경변수 확인. 새 터미널에서 다시 실행 |
 | 개인 Claude 로그인 화면이 나옴 | Step 4의 환경변수가 현재 프로세스에 적용됐는지 확인. 터미널·Paseo를 완전히 재시작 |
 | Paseo에서만 Zeude 기록이 안 보임 | Paseo 완전 종료 후 재시작. Windows는 `Get-Command claude -All`로 shim 우선순위 확인 |
 | `/zeude-setup` 후에도 스킬이 안 보임 | Claude Code 새 창. 또는 `claude --version` 한번 호출해서 sync trigger. (Windows는 `Get-Command claude`로 shim 경로 확인) |
