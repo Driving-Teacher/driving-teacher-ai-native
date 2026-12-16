@@ -289,7 +289,7 @@ Claude Code에서:
    - 자체 실행 서비스가 포함되어 있어 별도의 Paseo CLI 설치는 필요하지 않습니다.
    - Step 6(`/zeude-setup`)이 이미 끝났기 때문에 **처음 열 때부터 CLIProxy와 Zeude가 자동 적용**됩니다. *(이미 열려 있던 경우에만 완전 종료 후 다시 열어주세요.)*
 2. Paseo에서 Claude 세션을 열고 짧은 질문을 보내 `/zeude` 대시보드에 **본인 기록이 실제로 들어오는지** 확인하세요.
-   - Windows에서는 새 PowerShell에서 `Get-Command claude -All`의 첫 결과가 `.zeude\bin\claude.exe`인지 확인하세요. Paseo가 `claude`를 실행 파일의 절대경로로 직접 호출하면 Zeude를 거치지 않을 수 있습니다. (Windows의 Paseo→Zeude 기록 수집은 환경에 따라 실기기 확인이 필요합니다.)
+   - **Windows 참고**: 새 PowerShell에서 `Get-Command claude -All`의 첫 결과가 `.zeude\bin\claude.cmd`인지 확인하세요. Windows 신버전 Zeude 설치기(`install.ps1`)는 Paseo가 설치된 상태에서 실행하면 `~/.paseo/config.json`에 Zeude를 자동 연결해 줍니다. Paseo를 `/zeude-setup` **이후에** 설치했다면 PowerShell에서 `docs/zeude-windows-setup.md`의 `install.ps1`을 한 번 더 실행한 뒤 Paseo를 재시작하세요.
 3. 이제 아래 한 줄을 치면 온보딩이 시작됩니다! (Paseo에서 바로 치셔도 되고, 터미널 `claude`에서 치셔도 됩니다.)
 
 ```

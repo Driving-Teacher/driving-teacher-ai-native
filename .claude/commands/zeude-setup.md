@@ -19,12 +19,12 @@ Windows PowerShell/CMD/Git Bash이면 `docs/zeude-windows-setup.md`를 읽고 �
 2. install.sh 실행 (agent_key를 환경변수로 전달):
 
 ```bash
-ZEUDE_AGENT_KEY="<입력받은키>" bash <(curl -fsS https://ulkqtmqspquxppywajsu.supabase.co/storage/v1/object/public/releases/install.sh)
+ZEUDE_AGENT_KEY="<입력받은키>" bash <(curl -fsSL https://github.com/Driving-Teacher/zeude-releases/releases/latest/download/install.sh)
 ```
 
-> `-f -S` 를 반드시 붙인다. `-s` 만 쓰면 서버가 죽었거나 404일 때 **빈 내용이 bash로 넘어가서 아무것도 안 하고 종료 0** 이 된다 — 설치가 실패했는데 성공한 것처럼 보인다.
+> `-f -S -L` 을 반드시 붙인다. `-L`은 GitHub Releases 리다이렉트를 따라가기 위해 필요하고, `-f -S`가 없으면 404나 장애 시 **빈 내용이 bash로 넘어가서 아무것도 안 하고 종료 0** 이 된다 — 설치가 실패했는데 성공한 것처럼 보인다.
 >
-> **주소를 임의로 바꾸지 말 것.** 예전에는 `http://34.64.239.89:8080` 이었는데, 평문 HTTP + 날 IP + 무결성 검증이 없어서 같은 네트워크에 있는 사람이 실행파일을 바꿔치기할 수 있었다. 그 파일은 PATH 맨 앞에서 `claude` 를 감싸므로 영향 범위가 전 직원이다. (2026-07-31 에 HTTPS + SHA256 검증으로 옮김)
+> **주소를 임의로 바꾸지 말 것.** 공식 배포처는 공개 GitHub Releases(`Driving-Teacher/zeude-releases`, HTTPS + SHA256 검증)다. (2026-12에 Supabase Storage에서 이전)
 >
 > 설치 중 `체크섬 불일치` 가 뜨면 **설치가 중단되는 게 정상이다.** 받은 파일이 예상과 다르다는 뜻이니 사용자에게 슬랙 `#ai-native` 안내만 하고 우회하지 않는다.
 

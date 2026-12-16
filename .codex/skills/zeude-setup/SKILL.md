@@ -88,10 +88,10 @@ OTT 확인의 네트워크 실패와 401/403 인증 거절을 구분한다. 네�
 신규 key 또는 credentials에서 확인한 기존 key를 셸 히스토리에 남기지 않도록 환경변수에 전달하고 공식 HTTPS installer를 실행한다. 이미 doctor가 성공했다면 이 단계를 건너뛴다.
 
 ```bash
-ZEUDE_AGENT_KEY="<agent-key>" bash <(curl -fsS https://ulkqtmqspquxppywajsu.supabase.co/storage/v1/object/public/releases/install.sh)
+ZEUDE_AGENT_KEY="<agent-key>" bash <(curl -fsSL https://github.com/Driving-Teacher/zeude-releases/releases/latest/download/install.sh)
 ```
 
-`curl`의 `-f -S`를 유지한다. installer는 다음을 수행한다.
+`curl`의 `-f -S -L`을 유지한다. (`-L`은 GitHub Releases 리다이렉트 추적용) installer는 다음을 수행한다.
 
 - 플랫폼·아키텍처 감지: macOS 또는 Linux, amd64 또는 arm64
 - `~/.zeude/bin/claude` shim과 `~/.zeude/bin/zeude` 설치

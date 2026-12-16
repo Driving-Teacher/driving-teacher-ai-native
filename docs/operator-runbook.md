@@ -65,7 +65,7 @@
 | `/zeude-setup`이 안 뜸 | `cd`로 레포 폴더에 안 들어간 상태에서 실행 | `/exit` → 레포 폴더로 `cd` → `claude`(또는 Codex는 `$zeude-setup`) 재실행 |
 | `/ai-onboarding`·`/onboarding`이 안 뜸 | `/zeude-setup` 미완료 또는 스킬 sync 전 | `/zeude-setup` 완료 확인 → 새 터미널에서 `claude --version` 실행 (Windows는 `Get-Command claude` + `zeude doctor`) |
 | Claude 응답 없음 / 개인 로그인 화면 뜸 | CLIProxy 키 오입력 또는 환경변수 미적용 | `SETUP.md` Step 4 환경변수·키 확인 → 터미널(및 Paseo) **완전 종료 후 재실행** |
-| Paseo에서만 Zeude 기록이 안 보임 | `/zeude-setup` 전부터 Paseo가 켜져 있었거나 shim 우선순위 밀림 | Paseo **완전 종료 후 재시작** → 짧은 질문 후 `/zeude` 대시보드 수신 확인 (Windows는 `Get-Command claude -All` 첫 결과 확인) |
+| Paseo에서만 Zeude 기록이 안 보임 | `/zeude-setup` 전부터 Paseo가 켜져 있었거나 Windows에서 Paseo 설치 후 `install.ps1` 미재실행 | Paseo **완전 종료 후 재시작** → 짧은 질문 후 `/zeude` 대시보드 수신 확인 (Windows는 `Get-Command claude -All` 첫 결과가 `.zeude\bin\claude.cmd`인지 확인하고, Paseo를 나중에 깔았다면 `docs/zeude-windows-setup.md`의 `install.ps1` 1회 재실행) |
 | Zeude 초대 링크 만료 / `zd_` 키 분실 | 링크 1시간 경과 또는 브라우저 창 닫음 | 운영자가 `/zeude-invite`(또는 `$zeude-invite`)로 새 링크 재발급 |
 | `/company-setup`에서 403 에러 | 비공개 KB 레포 권한 미부여 또는 GitHub 초대 미수락 | GitHub org·KB 레포 초대 확인 → 입사자 메일함에서 초대 수락 |
 | 노션 진척이 저장/조회 안 됨 | `/mcp`에서 개인 계정으로 인증했거나 노션 페이지 권한 없음 | Claude Code는 `/mcp` → `claude.ai Notion` 재인증(**회사 계정**으로), Codex는 `codex mcp add notion --url https://mcp.notion.com/mcp` + 노션 접근 권한 확인 |
