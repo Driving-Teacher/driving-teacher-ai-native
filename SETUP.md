@@ -236,42 +236,58 @@ python3 --version   # macOS / WSL
 
 > Step 4에서 `claude` 로 들어가 있으면 이 명령들이 안 먹습니다. **`/exit` 를 쳐서 Claude Code를 나온 다음** 위 4개를 확인하세요. 확인이 끝나면 Step 4의 두 줄(`cd` → `claude`)로 다시 들어갑니다.
 
-4개 다 버전이 나오면 설치 완료. 여기까지가 터미널 작업이고, 이제 **Claude Code 안에서 `/zeude-setup`**만 끝내면 바로 Paseo로 넘어갑니다.
+4개 다 버전이 나오면 기본 도구 설치 완료. 이제 **Paseo 설치(1회 실행 후 종료) → OS별 Zeude 연결**만 끝내면 바로 Paseo에서 온보딩을 시작합니다.
 
 ---
 
-## 잠깐 — `/`로 시작하는 게 뭔가요?
+## Step 6: Paseo 데스크톱 앱 설치 & 한 번 열었다 닫기
 
-Step 6부터는 `/zeude-setup` 처럼 **슬래시(`/`)로 시작하는 것**을 칩니다. 치기 전에 3줄만 알고 가세요.
+우리 팀은 Claude Code를 편하게 쓰기 위해 **Paseo 데스크톱 앱**을 함께 씁니다. **Zeude보다 먼저 설치해 한 번 열어두면** 다음 단계(Step 7)에서 Paseo와 Zeude가 한 번에 자동 연결됩니다.
 
-1. `/`로 시작하는 건 **미리 만들어둔 작업 묶음**입니다. 회사가 만들어 나눠준 것이고, 나중엔 여러분도 만들 수 있습니다.
-2. **나머지는 그냥 한국어로 말하면 됩니다.** 외울 명령어는 없습니다 — "이거 정리해줘" 처럼 말하면 됩니다.
-3. **틀려도 안 부서집니다.** 편하게 하세요. 5분 넘게 막히면 슬랙에.
-
-> 각각이 정확히 뭘 하는 건지는 **Step 7(`/ai-onboarding`)에서 제대로 설명**해드립니다. 지금은 아래 두 개를 순서대로 치면 됩니다.
+1. [Paseo 공식 다운로드](https://paseo.sh/download)에서 운영체제에 맞는 **데스크톱 앱**을 설치하세요. *(자체 실행 서비스가 포함되어 있어 별도의 Paseo CLI 설치는 필요하지 않습니다.)*
+2. Paseo를 **한 번 열었다가 완전히 종료**하세요. *(초기 설정 파일 `~/.paseo/config.json`을 만들기 위한 단계입니다.)*
 
 ---
 
-## Step 6: Zeude 가입 (모니터링 + 회사 스킬 자동 받기)
+## Step 7: Zeude 가입 & 연결 (Mac / Windows 분리)
 
 슬랙 `#ai-native`에 **"Zeude 초대 링크 부탁드립니다!"**라고 남겨 링크를 받습니다. (링크는 **1시간 유효**합니다.) 기존 credentials가 있으면 재사용하며, 없을 때만 발급받은 agent key를 설치기에 입력합니다. 키는 슬랙이나 커밋에 올리지 마세요.
 
-링크가 안 왔거나 잃어버렸으면 슬랙에 요청.
+링크를 열면 **`zd_` 로 시작하는 긴 글자**가 나옵니다. **그 화면을 닫지 말고** 본인 OS에 맞는 방법을 실행하세요.
 
-링크를 열면 **`zd_` 로 시작하는 긴 글자**가 나옵니다. **그 화면을 닫지 말고** 아래를 진행하세요 — 곧 붙여넣으라고 물어봅니다.
+### Mac (macOS / WSL)
 
-Claude Code에서:
+아래 둘 중 편한 방법을 실행하세요.
 
+- **방법 A (터미널에서 직접 — 추천)**: `<여기에_zd_키_붙여넣기>`만 본인 키로 교체해 실행
+  ```bash
+  ZEUDE_AGENT_KEY="<여기에_zd_키_붙여넣기>" bash <(curl -fsSL https://github.com/Driving-Teacher/zeude-releases/releases/latest/download/install.sh)
+  ```
+- **방법 B (레포 폴더 안 `claude`에서)**: `cd <레포경로>` → `claude` 실행 후 `/zeude-setup` 입력 → `zd_` 키 붙여넣기
+
+설치가 끝나면 새 터미널에서 `zeude doctor`가 통과하는지 확인하세요.
+
+### Windows (PowerShell · Node.js 기반)
+
+PowerShell에서 아래 3줄을 순서대로 실행하세요. (`<여기에_zd_키_붙여넣기>`만 본인 키로 교체, Node.js 18+ 필요)
+
+```powershell
+node -v
+$env:ZEUDE_AGENT_KEY="<여기에_zd_키_붙여넣기>"
+irm "https://github.com/Driving-Teacher/zeude-releases/releases/latest/download/install.ps1?check=$([DateTimeOffset]::UtcNow.ToUnixTimeSeconds())" | iex
 ```
-/zeude-setup
+
+> Step 6에서 Paseo를 먼저 열어뒀기 때문에, 이 한 번의 실행으로 `~/.paseo/config.json`까지 자동으로 Zeude에 연결됩니다. (자세한 복구·검증 절차는 [docs/zeude-windows-setup.md](./docs/zeude-windows-setup.md) 참고)
+
+설치가 끝나면 **새 PowerShell**에서 아래 두 줄을 확인하세요. (`claude` 경로가 `.zeude\bin\claude.cmd`이고 `zeude doctor`가 통과하면 정상)
+
+```powershell
+Get-Command claude | Select-Object Source
+zeude doctor
 ```
-
-`zd_...` 를 붙여넣으라고 하면 초대 링크 화면에서 복사해 붙여넣으면 됩니다.
-
-> **`/zeude-setup` 이 목록에 안 뜨나요?** Step 4의 `cd` 를 빠뜨린 겁니다. Claude Code를 나가서(`/exit`) **레포 폴더로 들어간 뒤** `claude` 를 다시 켜세요. 경로가 기억 안 나면 Step 3 화면에 찍힌 두 줄을 쓰시면 됩니다.
 
 이 한 번이 다음을 다 해줍니다:
-- 텔레메트리 shim 설치 (Claude Code 사용 데이터가 팀 대시보드에 자동 기록)
+- 텔레메트리 shim 설치 (Claude Code·Paseo 사용 데이터가 팀 대시보드에 자동 기록)
 - 회사 표준 스킬 자동 동기화 (`ai-onboarding`, `onboarding`, `kb`, `tips` 등 10개+)
 - 대시보드 자동 로그인 (`/zeude`로 언제든 재접속)
 
@@ -281,20 +297,17 @@ Claude Code에서:
 
 ---
 
-## Step 7: Paseo 설치 & `/ai-onboarding` 시작 🎉
+## Step 8: Paseo 다시 열기 & `/ai-onboarding` 시작 🎉
 
-터미널 셋업은 여기서 끝입니다! 우리 팀은 Claude Code를 편하게 쓰기 위해 **Paseo 데스크톱 앱**을 함께 씁니다.
-
-1. [Paseo 공식 다운로드](https://paseo.sh/download)에서 운영체제에 맞는 **데스크톱 앱**을 설치하고 실행하세요.
-   - 자체 실행 서비스가 포함되어 있어 별도의 Paseo CLI 설치는 필요하지 않습니다.
-   - Step 6(`/zeude-setup`)이 이미 끝났기 때문에 **처음 열 때부터 CLIProxy와 Zeude가 자동 적용**됩니다. *(이미 열려 있던 경우에만 완전 종료 후 다시 열어주세요.)*
-2. Paseo에서 Claude 세션을 열고 짧은 질문을 보내 `/zeude` 대시보드에 **본인 기록이 실제로 들어오는지** 확인하세요.
-   - **Windows 참고**: 새 PowerShell에서 `Get-Command claude -All`의 첫 결과가 `.zeude\bin\claude.cmd`인지 확인하세요. Windows 신버전 Zeude 설치기(`install.ps1`)는 Paseo가 설치된 상태에서 실행하면 `~/.paseo/config.json`에 Zeude를 자동 연결해 줍니다. Paseo를 `/zeude-setup` **이후에** 설치했다면 PowerShell에서 `docs/zeude-windows-setup.md`의 `install.ps1`을 한 번 더 실행한 뒤 Paseo를 재시작하세요.
+1. **노션 로그인 (터미널에서 1회)**: Paseo 채팅창에서는 `/mcp` 로그인 메뉴가 열리지 않습니다. 아직 안 했다면 터미널에서 `claude` → `/mcp` → `claude.ai Notion` → **Authenticate** → **회사 노션 계정** 승인 후 `/exit`하세요.
+2. **Paseo를 다시 열고** Claude 세션에서 짧은 질문("안녕")을 보내 `/zeude` 대시보드에 본인 기록이 들어오는지 확인하세요.
 3. 이제 아래 한 줄을 치면 온보딩이 시작됩니다! (Paseo에서 바로 치셔도 되고, 터미널 `claude`에서 치셔도 됩니다.)
 
 ```
 /ai-onboarding
 ```
+
+> **`/`로 시작하는 건 미리 만들어둔 작업 묶음(스킬)**입니다. 나머지는 그냥 한국어로 말하면 됩니다. 틀려도 안 부서집니다!
 
 **여러분이 외울 건 여기까지입니다.** 남은 준비(회사 자료 받기·노션 연결)는 `/ai-onboarding`이 안내하거나 대신 해줍니다.
 

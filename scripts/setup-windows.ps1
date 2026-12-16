@@ -106,5 +106,6 @@ Write-Host 'Setup complete. Configure the company CLIProxy in SETUP.md Step 4 be
 Write-Host 'Close and reopen PowerShell after configuring it, then run:'
 Write-Host ('cd "' + $repoDir.Replace('`', '``').Replace('$', '`$').Replace('"', '`"') + '"')
 Write-Host 'claude'
-Write-Host 'Verify a Claude reply, then run /zeude-setup (request Zeude invite link in #ai-native).'
-Write-Host 'After /zeude-setup, install Paseo desktop (https://paseo.sh/download), open it, and run /ai-onboarding.'
+Write-Host 'Verify a Claude reply and run /mcp to connect Notion (company account), then /exit.'
+Write-Host 'Next: install Paseo desktop (https://paseo.sh/download), open once and close it.'
+Write-Host 'Then run the Windows Zeude install.ps1 from SETUP.md Step 7, reopen Paseo, and run /ai-onboarding.'

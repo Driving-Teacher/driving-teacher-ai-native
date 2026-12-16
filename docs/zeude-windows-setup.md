@@ -11,7 +11,7 @@ Windows는 WSL 없이 설치할 수 있습니다. macOS·WSL은 `install.sh`를 
 - PowerShell에서 실행합니다. Git Bash/CMD에서는 PowerShell을 열도록 안내합니다.
 - Windows의 `$env:USERPROFILE\.zeude`와 WSL의 `~/.zeude`는 별도 설치입니다. 기존 WSL 설정을 옮기거나 지우지 않습니다.
 - 실행 중인 Zeude 기반 Claude/Codex/Paseo 세션은 저장하고 닫은 뒤 설치합니다. 에이전트 자신이 shim으로 실행 중이면 사용자가 별도 PowerShell에서 설치하도록 안내합니다.
-- **Paseo 자동 연동**: 설치 시 `~/.paseo/config.json`이 이미 있으면 Paseo가 Zeude(`node.exe` + `zeude-shim.mjs`)를 직접 거치도록 자동 연결합니다(기존 파일은 `~/.zeude/paseo-config-before-zeude.json`에 백업). Paseo를 나중에 설치했다면 설치기를 한 번 더 실행하세요.
+- **Paseo 먼저 설치 권장 (원샷 자동 연동)**: [paseo.sh/download](https://paseo.sh/download)에서 Paseo를 설치해 한 번 열었다 닫아둔(`~/.paseo/config.json` 생성) 뒤 이 설치기를 실행하면, Paseo가 Zeude(`node.exe` + `zeude-shim.mjs`)를 직접 거치도록 한 번에 자동 연결됩니다(기존 파일은 `~/.zeude/paseo-config-before-zeude.json`에 백업). Paseo를 나중에 설치했다면 설치기를 한 번 더 실행하세요.
 
 ## 빠른 설치 (사용자가 PowerShell에서 직접 실행)
 

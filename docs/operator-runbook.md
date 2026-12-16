@@ -19,7 +19,7 @@
 ```
 
 - **Windows는 WSL 없이 설치 가능**합니다 (`SETUP.md` + [`docs/zeude-windows-setup.md`](./zeude-windows-setup.md)).
-- **Paseo 데스크톱 앱**(`https://paseo.sh/download`)은 `/zeude-setup` 완료 직후에 설치·실행하도록 안내합니다. 처음 열 때부터 CLIProxy 환경변수와 Zeude shim이 자동 적용됩니다. (이미 열려 있던 경우에만 완전 종료 후 재시작)
+- **Paseo 데스크톱 앱**(`https://paseo.sh/download`)은 **Zeude 연결 직전**에 설치해 한 번 열었다 닫도록 안내합니다. 이후 OS별 Zeude 연결(`Mac: install.sh / /zeude-setup`, `Windows: install.ps1`)을 실행하면 Windows에서도 `~/.paseo/config.json`이 한 번에 자동 연동됩니다.
 - 두 트랙은 사내 노션의 **개인별 트래커(`온보딩 진행 · {이름}`)**, **온보딩 진행 현황 DB**, **온보딩 질문 로그 DB**를 함께 읽고 씁니다.
 - 상세 설계 근거: [`docs/superpowers/specs/2026-07-28-onboarding-track-split-design.md`](./superpowers/specs/2026-07-28-onboarding-track-split-design.md)
 
