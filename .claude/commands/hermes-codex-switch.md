@@ -188,7 +188,7 @@ hermes gateway status
 이제부터:
 - ChatGPT 구독으로 동작 — OpenAI/Anthropic 별도 키/크레딧 X
 - 모델 호출이 ChatGPT Codex 백엔드 경유
-- 호스트(승아) 환경과 동일 표준
+- 팀 표준(호스트) 환경과 동일 표준
 
 기존 OPENAI_API_KEY / ANTHROPIC_API_KEY는 .env에 그대로 둬도 OK
 (model 블록이 우선이라 codex로 라우팅됨)
@@ -199,7 +199,7 @@ hermes gateway status
 
 ---
 
-## 호스트(승아) 메모
+## 호스트(담당자) 메모
 
 - **회사 ChatGPT Team 플랜** 가입자 = codex 사용 가능. 개인 Plus도 OK
 - 회사 ChatGPT 못 들어가는 팀원 → OpenRouter 또는 OpenAI 키 fallback (Block 3 안 함)
