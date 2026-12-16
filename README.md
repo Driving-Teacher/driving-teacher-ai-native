@@ -11,7 +11,7 @@
 ```
 1. 노션 「🤖 AI Native」 페이지         ← 입사 안내에 링크가 있습니다
 2. SETUP.md 를 따라 설치 (첫날 35~65분)
-3. /ai-onboarding                      ← 도구로 일하는 법 (Step 1~11 · 내 속도)
+3. /ai-onboarding                      ← 도구로 일하는 법 (Step 1~10 · 내 속도)
 4. /onboarding                         ← 회사·팀·사람 (Day 1~9 · 하루 30분)
 ```
 
@@ -60,7 +60,7 @@ python3 scripts/build-deck.py --check  # 최신인지만 확인
 
 ---
 
-> 아래 「커리큘럼」부터는 **2026년 4~5월에 진행한 AI Native Camp 시즌1 기록**입니다. 신규 입사자가 통수강할 필요는 없습니다 — 그 내용은 `/ai-onboarding` Step 1~11로 재편됐습니다. 캠프를 들었던 분의 복습은 `/camp-review`.
+> 아래 「커리큘럼」부터는 **2026년 4~5월에 진행한 AI Native Camp 시즌1 기록**입니다. 신규 입사자가 통수강할 필요는 없습니다 — 그 내용은 `/ai-onboarding` Step 1~10로 재편됐습니다. 캠프를 들었던 분의 복습은 `/camp-review`.
 >
 > 시즌1·2 덱(`docs/week*-kickoff.html`, `docs/ax-*.html`)은 지우지 않았고, 열면 상단에 아카이브 배너가 뜹니다.
 

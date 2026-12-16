@@ -14,7 +14,7 @@
      │
      ├─→ /onboarding      Day 1~9    회사 · 우리 팀 · 옆 팀 · 사람 · 문화   하루 30분
      │
-     └─→ /ai-onboarding   Step 2~11  CLAUDE.md · 내 첫 스킬 · Zeude 회고 · 선언  내 속도
+     └─→ /ai-onboarding   Step 2~10  CLAUDE.md · 내 첫 스킬 · Zeude 회고 · 선언  내 속도
 ```
 
 > 온보딩은 **회사 온보딩**과 **AI 온보딩** 두 갈래입니다. 이 문서(설치)와 `/ai-onboarding` Step 1까지 하면 둘 다 시작할 수 있고, 그다음부터는 병행합니다.
@@ -307,14 +307,14 @@ Claude Code에서:
 | | 무엇 | 리듬 |
 |---|---|---|
 | **회사 온보딩** `/onboarding` | 회사·우리 팀·옆 팀·함께 일하는 사람들·문화·첫 과제 | Day 1~9 · 하루 30분 |
-| **AI 온보딩** `/ai-onboarding` | Claude Code로 일하는 법 · 내 첫 스킬 · Zeude 회고 · 선언 | Step 1~11 · 내 속도 |
+| **AI 온보딩** `/ai-onboarding` | Claude Code로 일하는 법 · 내 첫 스킬 · Zeude 회고 · 선언 | Step 1~10 · 내 속도 |
 
 **`/ai-onboarding` Step 1을 마치면 두 트랙을 병행합니다.** 어느 쪽을 먼저 부르든 서로의 진척을 알고 이어줍니다.
 
 ```
 설치 (여기까지)
    ↓
-/ai-onboarding  Step 1 ─┬─→ Step 2 → ... → 11    내 속도
+/ai-onboarding  Step 1 ─┬─→ Step 2 → ... → 10    내 속도
                         │
 /onboarding             └─→ Day 1 → ... → Day 9   하루 30분
 ```

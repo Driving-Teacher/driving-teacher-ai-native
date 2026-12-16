@@ -15,7 +15,7 @@
   └─▶ SETUP.md (입사 첫날 설치 · Step 0~7, Mac / Windows 네이티브 PowerShell)
         └─▶ /ai-onboarding Step 1 (게이트 · 20~25분)
               ├─▶ /onboarding      (회사·팀·문화 · Day 1~9 · 하루 30분)
-              └─▶ /ai-onboarding   (도구·스킬·Zeude 회고·선언 · Step 2~11 · 본인 속도)
+              └─▶ /ai-onboarding   (도구·스킬·Zeude 회고·선언 · Step 2~10 · 본인 속도)
 ```
 
 - **Windows는 WSL 없이 설치 가능**합니다 (`SETUP.md` + [`docs/zeude-windows-setup.md`](./zeude-windows-setup.md)).
@@ -76,7 +76,7 @@
 ## 5. 진척 확인 & 유지보수
 
 ### 주 1회 가벼운 체크
-- **노션 온보딩 진행 현황 DB**: 입사자별 `AI Step`(0~11) · `진행 Day`(1~9) 확인. 며칠째 Step 1~2에서 멈춰 있으면 DM으로 가볍게 15분 체크인 제안
+- **노션 온보딩 진행 현황 DB**: 입사자별 `AI Step`(0~10) · `진행 Day`(1~9) 확인. 며칠째 Step 1~2에서 멈춰 있으면 DM으로 가볍게 15분 체크인 제안
 - **노션 온보딩 질문 로그 DB**: `못 찾음❌`으로 기록된 질문은 회사 KB·노션 빈칸이므로 주기적으로 보강
 - **Zeude 대시보드 (`/zeude`)**: 사용량 집계 및 스킬 동기화 정상 여부 확인
 
